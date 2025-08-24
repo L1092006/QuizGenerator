@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Quizzes Generator
+{% endblock %}
+
+{% block main %}
+    <div class="mb-3">
+        <input class="form-control mx-auto w-auto" name="topic" placeholder="Topic" type="text" id="topic">
+    </div>
+    <div class="mb-3">
+        <input class="form-control mx-auto w-auto" name="number" placeholder="Number of questions" type="number" id="number" max="15">
+    </div>
+    <div class="mb-3">
+        <select id="language" class="form-control mx-auto w-auto">
+            <option selected value="eng">English</option>
+            <option value="vie">Tieng Viet</option>
+            <option value="other" id="other">Other language</option>
+        </select>
+        <div id="extra_input"></div>
+    </div>
+    <button id="click" class="btn btn-primary">Ask</button>
+    <p></p>
+    <p>Enter a number from 1 to 15</p>
+    <p>
+        <br>
+    </p>
+    <div id="extra"></div>
+    <script>
+        let button = document.querySelector('#click');
+        button.addEventListener('click', async function() {
+            let extraDiv = document.querySelector('#extra'); 
+            extraDiv.innerHTML = "Loading...";
+            let language = document.querySelector('#language').value;
+            if (language === "other") {
+                language = document.querySelector("#other_language").value;
+            }
+            let response = await fetch('/answer?topic=' + document.querySelector('#topic').value + '&number=' + document.querySelector('#number').value + '&language=' + language);
+            let answer = await response.text();
+            extraDiv.innerHTML = answer;
+        });
+
+        let other = document.querySelector('#language');
+        other.addEventListener('change', function() {
+            if (this.value === "other") {
+                let extraLang = document.querySelector("#extra_input");
+                let input = document.createElement('input');
+                input.placeholder = 'Enter your language'; 
+                input.id = 'other_language';
+                input.className = 'form-control mx-auto w-auto mt-3';  // Add some styling if needed
+                extraLang.appendChild(input);
+            } else {
+                // Remove the input field if "Other language" is not selected
+                let extraLang = document.querySelector("#extra_input");
+                let input = document.querySelector("#other_language");
+                if (input) {
+                    extraLang.removeChild(input);
+                }
+            }
+        });
+    </script>
+{% endblock %}

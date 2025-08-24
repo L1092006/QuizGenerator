@@ -1,0 +1,37 @@
+<form method="post" action="/quizzes">
+    <button type="submit" class="btn btn-primary">Let's quizzes !</button>
+</form>
+<p>
+    <br>
+</p>
+<p class="d-inline-flex gap-1">
+    <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+      Preview
+    </button>
+  </p>
+  <div class="collapse" id="collapseExample">
+    <div class="card card-body">
+        <hr>
+        {% for text in texts %}
+            <div style="text-align: left;">
+            <p class = 'question'>
+                {{ text['question'] }}
+            </p>
+            {% for key, value in text.items() %} 
+                {% if key != 'question' %} 
+                    <p class="{{ 'correct' if '(correct)' in value else 'incorrect' }}">{{ value.replace(' (correct)', '') }}</p> 
+                {% endif %} 
+            {% endfor %}
+            </div>
+            <hr>
+        {% endfor %}
+        <form id="download-form" method="post" action="/download">
+            <textarea name="texts" style="display:none;">{{ texts|tojson }}</textarea>
+            <button type="submit" class="btn btn-primary">Download</button>
+        </form>
+        
+
+
+    </div>
+  </div>
+
